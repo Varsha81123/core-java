@@ -1,84 +1,83 @@
-class Supermarket {
+class SuperMarket{
 
-    public static String[] searchBrandByProduct(String productName) {
+    String productNames[] = new String[8];
+    int index;
 
-        if(productName.equals("Biscuit")){
-            String brands[] = {"Oreo","Good Day","Marie Gold","Hide & Seek","Bourbon",
-                               "50-50","Tiger","Milk Bikis","Dark Fantasy","Treat"};
-            return brands;
-        }
+    public boolean addProduct(String product) {
+        System.out.println("invoked addProduct");
+        boolean isProductAdded = false;
 
-        if(productName.equals("Shampoo")){
-            String brands[] = {"Clinic Plus","Head & Shoulders","Sunsilk","Pantene",
-                               "Dove","Tresemme","Loreal","Himalaya","Chik","Meera"};
-            return brands;
-        }
+        if (index < productNames.length) {
 
-        if(productName.equals("Soap")){
-            String brands[] = {"Lux","Dove","Pears","Lifebuoy","Cinthol",
-                               "Dettol","Medimix","Santoor","Mysore Sandal","Fiama"};
-            return brands;
-        }
+            if (product != null && !product.isEmpty()) {
+                productNames[index++] = product;
+                isProductAdded = true;
+                System.out.println("added product");
+            } else System.out.println("no product");
+            
 
-        if(productName.equals("Toothpaste")){
-            String brands[] = {"Colgate","Pepsodent","Closeup","Sensodyne","Meswak",
-                               "Dabur Red","Oral B","Vicco","Promise","Anchor"};
-            return brands;
-        }
-
-        if(productName.equals("Chocolate")){
-            String brands[] = {"Dairy Milk","KitKat","5 Star","Perk","Munch",
-                               "Snickers","Mars","Milkybar","Bounty","Ferrero"};
-            return brands;
-        }
-
+        } else System.out.println("contact later................");
         
-        if(productName.equals("Rice")){
-            String brands[] = {"India Gate","Daawat","Fortune","Kohinoor","Aashirvaad"};
-            return brands;
-        }
 
-        if(productName.equals("Oil")){
-            String brands[] = {"Fortune","Saffola","Dhara","Sunpure","Gold Winner"};
-            return brands;
-        }
-
-        if(productName.equals("Salt")){
-            String brands[] = {"Tata Salt","Aashirvaad","Catch","Captain Cook","Annapurna"};
-            return brands;
-        }
-
-        if(productName.equals("Milk")){
-            String brands[] = {"Nandini","Amul","Heritage","Mother Dairy","Arokya"};
-            return brands;
-        }
-
-        if(productName.equals("Tea")){
-            String brands[] = {"Tata Tea","Red Label","3 Roses","Brooke Bond","Society"};
-            return brands;
-        }
-
-        
+        return isProductAdded;
     }
 
-    public static void main(String[] args) {
-
-        String products[] = {
-            "Biscuit","Shampoo","Soap","Toothpaste","Chocolate",
-            "Rice","Oil","Salt","Milk","Tea"
-            // Add up to 150 product names here
-        };
-
-        for(int i=0; i<products.length; i++){
-            String brands[] = searchBrandByProduct(products[i]);
-
-            if(brands != null){
-                System.out.println("Brands for " + products[i] + " :");
-                for(String brand : brands){
-                    System.out.println(brand);
-                }
-                System.out.println("---------------------------");
-            }
-        }
+    public void getProducts() {
+        System.out.println("invoked getProducts");
+        for (String product : productNames) 
+            System.out.println(product);
     }
+	
+	public String getProductByName(String nameOfProduct){
+		System.out.println("invoked getProductByName");
+		String name = null;
+		for(String productName : productNames){
+			if(productName == nameOfProduct){
+				name = productName;
+				break;
+			}
+		}
+		
+		if(name == null){
+			System.out.println(nameOfProduct +" not found");
+		}
+		
+		return name;
+	}
+	
+	public boolean updateProduct(String oldName, String newName){
+		System.out.println("-----------------------------");
+		System.out.println("invoked updateProduct");
+		boolean isProductUpdated = false;
+		for(int index = 0; index < productNames.length; index++){
+			if(productNames[index] == oldName){
+				productNames[index] = newName;
+				isProductUpdated = true;
+			}
+		}
+		
+		if(isProductUpdated == false){
+			System.out.println(oldName + " not found");
+		}
+		
+		return isProductUpdated;
+	}
+	
+	public boolean deleteProduct(String nameOfProduct){
+		System.out.println("-----------------------------");
+		System.out.println("invoked deleteProduct");
+		boolean isProductDeleted = false;
+		for(int index = 0; index < productNames.length; index++){
+			if(productNames[index] == nameOfProduct){
+				productNames[index] = null;
+				isProductDeleted = true;
+			}
+		}
+		
+		if(isProductDeleted == false){
+			System.out.println(nameOfProduct + " not found");
+		}
+		
+		return isProductDeleted;
+	}
 }
