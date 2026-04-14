@@ -1,12 +1,14 @@
-class Stall{
+class Stall {
 
-int stallNumber;
-String foodType;
+    int stallId;
+    String stallName;
+    String speciality;
 
-    public void getStallDetails(){
-		System.out.println("Start of getStallDetails");
-        System.out.println("Stall Number: " + stallNumber);
-        System.out.println("Food Type: " + foodType);
-        System.out.println("End of getStallDetails");
-  }
+    public void getStallDetails() {
+        System.out.println("getStallDetails invoked");
+        System.out.println("the stall id is: " + stallId);
+        System.out.println("the stall name is: " + stallName);
+        System.out.println("the stall speciality is: " + speciality);
+        System.out.println("getStallDetails ended");
+    }
 }
