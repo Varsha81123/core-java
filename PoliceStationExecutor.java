@@ -1,86 +1,21 @@
 class PoliceStationExecutor{
 
-    public static void main(String[] args) {
+    public static void main(String[] args){
+
+        System.out.println("Start of main");
 
         PoliceStation station = new PoliceStation();
+        station.stationId = 10;
+        station.stationName = "Central Police Station";
 
-        boolean added = station.addCase("Theft");
-        System.out.println(added);
-        System.out.println("---------------");
+        Section section = new Section();
+        section.sectionId = 101;
+        section.sectionName = "Crime Section";
 
-        added = station.addCase("Robbery");
-        System.out.println(added);
-        System.out.println("---------------");
+        station.section = section;
 
-        added = station.addCase("Illegal Possession");
-        System.out.println(added);
-        System.out.println("---------------");
+        station.getPoliceStationDetails();
 
-        added = station.addCase("Kidnapping");
-        System.out.println(added);
-        System.out.println("---------------");
-
-        added = station.addCase("Hit and Run");
-        System.out.println(added);
-        System.out.println("---------------");
-
-        added = station.addCase("Cyber Crime");
-        System.out.println(added);
-        System.out.println("---------------");
-
-        added = station.addCase("Assault");
-        System.out.println(added);
-        System.out.println("---------------");
-
-        added = station.addCase("Domestic Violence");
-        System.out.println(added);
-        System.out.println("---------------");
-
-        added = station.addCase("Drug Trafficking");
-        System.out.println(added);
-        System.out.println("---------------");
-
-        added = station.addCase("Smuggling");
-        System.out.println(added);
-        System.out.println("---------------");
-
-        added = station.addCase("Extortion");
-        System.out.println(added);
-        System.out.println("---------------");
-
-        added = station.addCase("Vandalism");
-        System.out.println(added);
-        System.out.println("---------------");
-
-        added = station.addCase("Bribery");
-        System.out.println(added);
-        System.out.println("---------------");
-
-        added = station.addCase("Arson");
-        System.out.println(added);
-        System.out.println("---------------");
-
-        added = station.addCase("Fraud");
-        System.out.println(added);
-        System.out.println("---------------");
-
-        added = station.addCase("Murder");
-        System.out.println(added);
-        System.out.println("---------------");
-
-        station.getCases();
-		
-		String name = station.getCaseByName("Extortion");
-		System.out.println(name);
-		
-		boolean update = station.updateCase("Arson", "Arson case");
-		System.out.println(update);
-		
-		station.getCases();
-		
-		boolean delete = station.deleteCase("Extortion");
-		System.out.println(delete);
-		
-		station.getCases();
-    }
+        System.out.println("End of main");
+  }
 }
