@@ -1,0 +1,245 @@
+2. Explain default values assigned to instance variables in java with example.
+
+In java it takes default values for for instance variables when the programmer will not initialize values externally.
+Default values for different datatypes are:
+int-0
+float-o
+double-0.0
+
+Object reference type-null.
+
+Example program:
+public class Sample{
+    
+int age;
+double salary;
+boolean isActive;
+String name;
+
+public void display(){
+System.out.println(age);           
+System.out.println(salary);  
+System.out.println(isActive); 
+System.out.println(name);      
+}
+}
+class SampleRunner{
+public static void main(String[] args) {
+Example obj = new Example();
+obj.display();
+}
+}
+
+3. Write a java program to perform CRUD operations on an array.
+
+class Ibacco{
+
+String iceCreams[]=new String[3];
+int index;
+
+//Method for adding icecreams
+public boolean addIceCream(String iceCream){
+	
+	boolean isIceCreamAdded=false;
+	if(index<iceCreams.length){
+		if(iceCream!=null&&!iceCream.isEmpty()){
+			iceCreams[index++]=iceCream;
+			isIceCreamAdded=true;
+		
+		}else System.out.println(iceCream+"not added");
+	}else System.out.println("Cannot add more");
+	
+
+	return isIceCreamAdded;
+	
+}
+
+// Display or read operation
+public void getIceCreams(){
+	System.out.println("The list of iceCream available are:");
+	for(String iceCream:iceCreams)
+		System.out.println(iceCream);
+	}
+	
+
+// Update function
+
+public boolean updateIceCream(String oldName, String newName){
+	boolean isIceCreamUpdated=false;
+	
+	for(int index=0;index<iceCreams.length;index++){
+		if(iceCreams[index]==oldName){
+			iceCreams[index]=newName;
+			isIceCreamUpdated=true;
+			}
+		
+	}
+if(isIceCreamUpdated==false)
+System.out.println(oldName+ "Not updated");	
+return isIceCreamUpdated;
+}
+
+//delete function
+
+	public boolean deleteIceCream(String iceCreamName){
+		System.out.println("---------------------");
+		boolean isIceCreamDeleted = false;
+		
+		for(int index = 0; index < iceCreams.length; index++){
+			if(iceCreams[index] == iceCreamName){
+				iceCreams[index] = null;
+				isIceCreamDeleted = true;
+			}
+		}
+		
+		if(isIceCreamDeleted == false){
+			System.out.println(iceCreamName + " is not deleted");
+		}
+		return isIceCreamDeleted;
+	}
+	
+}
+
+class IbaccoExecutor{
+
+public static void main(String[] args){
+
+Ibacco ref=new Ibacco();
+
+System.out.println("Adding IceCreams");
+boolean add=ref.addIceCream("ButterScotch");
+System.out.println(add);
+	
+	add=ref.addIceCream("Vanilla");
+	System.out.println(add);
+	
+	add=ref.addIceCream("Pista");
+	System.out.println(add);
+	
+	 
+	System.out.println("Fetching iceCream names");
+	ref.getIceCreams();
+	
+	System.out.println("Fetching IceCream by name");
+	String iceCream=ref.getIceCreamByName("Vanilla");
+	System.out.println(iceCream + " is available");
+	
+	System.out.println("Updating IceCream Name");
+	boolean update=ref.updateIceCream("Vanilla","Novelty Vanilla");
+	System.out.println(update);
+	
+	ref.getIceCreams();
+	
+	boolean delete=ref.deleteIceCream("Falooda");
+	System.out.println(delete);
+	
+	ref.getIceCreams();
+	
+	}
+}
+
+4. Write a java program to demonstrate a default constructor.
+
+class ConstructorSample{
+
+ConstructorSample(){
+System.out.println("Default constructor called");
+}
+}
+
+class ConstructorExecutor{
+
+public static void main(String[] args){
+
+ConstructorSample obj= new ConstructorSample();
+
+}
+
+}
+
+5. Write a program using parameterized constructor.
+
+class Voter{
+
+int age;
+String name;
+
+Voter(int age, String name){
+
+this.age=age;
+this.name=name;
+}
+}
+
+class VoterExecutor{
+
+public static void main(String[] args){
+
+Voter voter=new Voter(22,"Varsha");
+}
+}
+
+6. What is a constructor in java? Who provides the default constructor
+
+Constructor in java is a special type of method which will be having same name as Class name and will not return anything or it has no return type.
+Compiler in java provides default constructor. And each and every class will have their own default constructor
+
+7. Can a constructor have a return type? Why?
+
+No constructor will not have any return type. 
+Because firstly it is special type of method and constructor will return nothing so it will not have any return type.
+
+8. Give a real world example of a has-a relationship.
+
+Has-a-relationship means one class is dependent on another class.
+
+Example: MetroStation and platforms: We can consider a real example that is metro station and in that metro station we can see different platforms.
+
+So platform class is dependent on metro class.
+
+Program:
+
+class Metro{
+
+int metroID;
+intmetroName;
+Platform platform
+
+public void getMetroDetails(){
+
+System.out.println(metroID);
+System.out.println(metroName);
+platform.getPlatformDetails();
+}
+}
+
+class platform{
+
+int platformID;
+String platformName;
+
+public void getPlatformDetails(){
+System.out.println(platformID);
+System.out.println(platformName);
+}
+}
+
+class MetroExecutor{
+
+public static void main(String[] args){
+
+Metro metro=new Metro();
+
+Platform platform=new Platform();
+
+metro.metroID=1;
+metro.metroName="Rajajinagar";
+
+metro.platform=platform;
+
+platform.platforID=12;
+platform.platformName="A";
+
+metro.getMetroDetails();
+}
+}
